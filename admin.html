@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanto &amp; Co. | Store Orders Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">
+                <img src="images/logo2.jpg" alt="Kanto &amp; Co.">
+            </a>
+        </div>
+
+        <nav class="navigation">
+            <a href="index.html">CUSTOMER SITE</a>
+            <a href="menu.html">MENU</a>
+            <a href="admin.html">STORE ORDERS</a>
+        </nav>
+
+        <div class="header-cart">
+            <a href="checkout.html">TEST CHECKOUT</a>
+        </div>
+    </header>
+
+    <main class="admin-layout">
+
+        <div class="admin-header-bar">
+            <div>
+                <h1>STORE PICKUP QUEUE</h1>
+                <p>Live incoming orders and dish preparation counts</p>
+            </div>
+
+            <div class="admin-tools">
+                <button type="button" class="secondary-admin-btn" id="load-sample-btn">Load Sample Orders</button>
+                <button type="button" class="danger-admin-btn" id="clear-orders-btn">Clear Demo Data</button>
+            </div>
+        </div>
+
+        <!-- SUMMARY METRICS -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>Total Orders</span>
+                <strong id="stat-total-orders">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Active / Pending</span>
+                <strong id="stat-pending-orders">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Total Dishes Ordered</span>
+                <strong id="stat-total-dishes">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Expected Cash on Pick-Up</span>
+                <strong id="stat-total-sales">₱0.00</strong>
+            </div>
+        </section>
+
+        <!-- STATUS FILTER TABS -->
+        <nav class="categories" id="status-filters">
+            <a href="#all" data-filter="ALL" class="active-filter">ALL ORDERS</a>
+            <a href="#pending" data-filter="Pending">PENDING</a>
+            <a href="#preparing" data-filter="Preparing">PREPARING</a>
+            <a href="#ready" data-filter="Ready for Pickup">READY FOR PICKUP</a>
+            <a href="#completed" data-filter="Completed">COMPLETED</a>
+        </nav>
+
+        <!-- ORDER CARDS CONTAINER (Populated by js/admin.js) -->
+        <section id="admin-orders-list">
+            <div class="empty-orders">
+                <h3>No customer orders yet.</h3>
+                <p>Place an order on checkout.html or click "Load Sample Orders" to preview the store dashboard.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Kanto &amp; Co. Store Management System</p>
+        </div>
+    </footer>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1058,3 +1058,241 @@ footer a:hover {
         text-align: center;
     }
 }
+
+/* --------------------------------------------------------------------------
+   9. RESTAURANT STORE DASHBOARD (admin.html)
+   -------------------------------------------------------------------------- */
+.admin-layout {
+    max-width: 1150px;
+    margin: 35px auto 60px;
+    padding: 0 20px;
+}
+
+.admin-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-header-bar h1 {
+    font-family: 'Playfair Display', serif;
+    color: #fffaf3;
+    margin: 0 0 4px;
+    font-size: 34px;
+}
+
+.admin-header-bar p {
+    color: #e5d5c5;
+    margin: 0;
+    font-size: 14px;
+}
+
+.admin-tools {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.secondary-admin-btn,
+.danger-admin-btn {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+}
+
+.secondary-admin-btn {
+    background-color: #e6a23c;
+    color: #3b2115;
+}
+
+.danger-admin-btn {
+    background-color: #fffaf3;
+    color: #B00020;
+    border: 1px solid #B00020;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #fffaf3;
+    border-radius: 12px;
+    padding: 18px 20px;
+    border-left: 5px solid #a65e27;
+}
+
+.stat-card span {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 26px;
+    color: #3b2115;
+    margin-top: 6px;
+}
+
+#status-filters a.active-filter {
+    background-color: #a65e27;
+    color: #ffffff;
+}
+
+.order-card {
+    background: #fffaf3;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid #EDE8D6;
+}
+
+.order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #EDE8D6;
+}
+
+.order-badges {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ref-badge {
+    background: #3b2115;
+    color: #e6a23c;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.status-pill {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-pending { background: #fff0d9; color: #a65e27; }
+.status-preparing { background: #e3f2fd; color: #1565c0; }
+.status-ready-for-pickup { background: #e8f5e9; color: #2e7d32; }
+.status-completed { background: #eceff1; color: #546e7a; }
+
+.order-time {
+    font-size: 13px;
+    color: #666;
+}
+
+.order-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+    font-size: 14px;
+    color: #3b2115;
+}
+
+.dish-list {
+    background: #FAF6EE;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 12px 0;
+}
+
+.dish-list h4 {
+    margin: 0 0 10px;
+    color: #556B2F;
+    font-size: 15px;
+}
+
+.dish-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #EDE8D6;
+    font-size: 14px;
+    color: #333;
+}
+
+.dish-row:last-child {
+    border-bottom: none;
+}
+
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.order-total {
+    font-size: 18px;
+    font-weight: 700;
+    color: #a65e27;
+}
+
+.status-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.update-status-btn {
+    background: #556B2F;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.empty-orders {
+    background: #fffaf3;
+    padding: 40px;
+    border-radius: 14px;
+    text-align: center;
+    color: #666;
+}
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

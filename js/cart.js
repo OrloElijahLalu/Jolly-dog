@@ -204,38 +204,55 @@ document.addEventListener("DOMContentLoaded", function () {
 
         displayCheckoutCart();
 
-        checkoutForm.addEventListener("submit", function (event) {
+        //Lines 213-254-------------------------------------------------------------------------------
+        //Replace the block ya
+      checkoutForm.addEventListener("submit", function (event) {
 
-            event.preventDefault();
+         event.preventDefault();
 
-            if (cart.length === 0) {
-                alert("Your cart is empty!");
-                return;
-            }
+         if (cart.length === 0) {
+             alert("Your cart is empty!");
+             return;
+         }
 
-            const total = cart.reduce(function (sum, item) {
-                return sum + item.price * item.quantity;
-            }, 0);
+         const total = cart.reduce(function (sum, item) {
+             return sum + item.price * item.quantity;
+         }, 0);
 
-            document.getElementById("confirm-name").textContent =
-                document.getElementById("customer-name").value;
+         const customerName = document.getElementById("customer-name").value.trim();
+         const phoneNumber = document.getElementById("phone-number").value.trim();
+         const customerEmail = document.getElementById("customer-email").value.trim();
+         const pickupTime = document.getElementById("pickup-time").value;
+         const refNumber = "KC-" + Math.floor(10000 + Math.random() * 90000);
 
-            document.getElementById("confirm-time").textContent =
-                document.getElementById("pickup-time").value;
+         // Save order so admin.html can display it
+         const existingOrders = JSON.parse(localStorage.getItem("kanto_orders")) || [];
+         existingOrders.unshift({
+             reference_number: refNumber,
+             customer_name: customerName,
+             phone_number: phoneNumber,
+             customer_email: customerEmail,
+             pickup_time: pickupTime,
+             total_amount: total,
+             order_status: "Pending",
+             created_at: new Date().toLocaleString(),
+             items: cart
+         });
+         localStorage.setItem("kanto_orders", JSON.stringify(existingOrders));
 
-            document.getElementById("confirm-total").textContent =
-                formatPrice(total);
+         document.getElementById("confirm-name").textContent = customerName;
+         document.getElementById("confirm-time").textContent = pickupTime;
+         document.getElementById("confirm-total").textContent = formatPrice(total);
+         document.getElementById("confirm-ref").textContent = refNumber;
 
-            document.getElementById("confirm-ref").textContent =
-                "KC-" + Math.floor(10000 + Math.random() * 90000);
+         localStorage.removeItem("cart");
 
-            localStorage.removeItem("cart");
+         document.getElementById("checkout-view").hidden = true;
+         document.getElementById("confirmation-view").hidden = false;
 
-            document.getElementById("checkout-view").hidden = true;
-            document.getElementById("confirmation-view").hidden = false;
-
-            window.scrollTo(0, 0);
-        });
+         window.scrollTo(0, 0);
+     });
+     //-------------------------------------------------------------------------------------------
     }
 
 });
