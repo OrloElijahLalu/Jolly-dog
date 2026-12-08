@@ -206,19 +206,11 @@ footer a:hover {
     color: #3b2115;
 }
 
-/* BANNER */
-.banner {
+/* BREAK */
+.break {
     width: 100%;
     max-width: 550px;
     overflow: hidden;
-    border-radius: 15px;
-}
-
-/* BANNER IMAGE */
-.banner img {
-    width: 100%;
-    height: 350px;
-    object-fit: cover;
     border-radius: 15px;
 }
 
