@@ -14,6 +14,7 @@
             <a href="index.html">
                 <img src="images/logo2.jpg" alt="Kanto & Co.">
             </a>
+            <h1>Kanto & Co.</h1>
         </div>
 
         <nav class="navigation">
@@ -49,7 +50,17 @@
                     <input type="text" id="customer-name" name="customer_name" placeholder="Type your name" required>
 
                     <label for="phone-number">Phone Number *</label>
-                    <input type="tel" id="phone-number" name="phone_number" placeholder="09XX XXX XXXX" required>
+                        <input
+                            type="tel"
+                            id="phone-number"
+                            name="phone_number"
+                            placeholder="09171234567"
+                            inputmode="numeric"
+                            pattern="09[0-9]{9}"
+                            maxlength="11"
+                            title="Enter an 11-digit mobile number starting with 09 (numbers only)"
+                            required
+                                >
 
                     <label for="customer-email">Order Confirmation (Send to my email) *</label>
                     <input type="email" id="customer-email" name="customer_email" placeholder="example@email.com" required>
@@ -62,16 +73,20 @@
                     <p><strong>Store Address:</strong> Kanto & Co. Restaurant</p>
                 </div>
 
-                <!-- PICKUP TIME -->
+               <!-- PICKUP TIME -->
                 <div class="form-group">
                     <h2>PICKUP TIME</h2>
 
                     <label for="pickup-time">Choose pickup time *</label>
                     <select id="pickup-time" name="pickup_time">
-                        <option value="ASAP">ASAP (15–20 mins)</option>
-                        <option value="In 30 Minutes">In 30 Minutes</option>
+                        <option value="ASAP">ASAP (30–50 mins)</option>
                         <option value="In 1 Hour">In 1 Hour</option>
+                        <option value="In 2 Hours">In 2 Hours</option>
+                        <option value="In 3 Hours">In 3 Hours</option>
                     </select>
+                    <p id="pickup-notice" hidden style="color: #a65e27; font-size: 13px; font-weight: 600; margin-top: 8px;">
+                        Large orders (3+ main dishes, 4+ side dishes, or 5+ desserts) cannot use ASAP and require at least 1 hour for kitchen preparation.
+                    </p>
                 </div>
 
                 <!-- ORDER SUMMARY -->
@@ -96,6 +111,42 @@
 
                 <button type="submit" class="confirm-btn">CONFIRM ORDER</button>
 
+            </form>
+
+        </section>
+
+        <!-- VIEW 1.5: EMAIL VERIFICATION (Hidden until checkout form is submitted) -->
+        <section class="confirmation-section" id="verification-view" hidden>
+
+            <div class="confirmation-heading">
+                <h1>VERIFY YOUR EMAIL</h1>
+                <p>We sent a 6-digit verification code to <strong id="verify-email-display">your email</strong>.</p>
+            </div>
+
+            <form id="verification-form" class="checkout-form">
+                <div class="form-group">
+                    <label for="verification-code">Enter 6-Digit Code *</label>
+                    <input
+                        type="text"
+                        id="verification-code"
+                        maxlength="6"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                        placeholder="000000"
+                        autocomplete="one-time-code"
+                        required
+                    >
+                    <p style="font-size: 13px; color: #666; margin-top: 8px;">
+                        Your order will only be sent to our kitchen once verified. Code expires in 10 minutes.
+                    </p>
+                </div>
+
+                <button type="submit" class="confirm-btn" id="verify-submit-btn">VERIFY &amp; PLACE ORDER</button>
+
+                <div class="confirmation-actions">
+                    <button type="button" class="home-btn" id="resend-code-btn">RESEND CODE</button>
+                    <button type="button" class="home-btn" id="back-to-checkout-btn">EDIT DETAILS</button>
+                </div>
             </form>
 
         </section>

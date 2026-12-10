@@ -41,6 +41,14 @@ body {
     box-shadow: 0 3px 8px rgba(0,0,0,0.2);
 }
 
+.logo h1 {
+    color: #e6a23c;
+    padding: 5px;
+    font-size: 50px;
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+}
+
 /* LOGO CONTAINER */
 .logo {
     display: flex;
@@ -68,7 +76,7 @@ body {
 .navigation a {
     color: white;
     text-decoration: none;
-    font-size: 16px;
+    font-size: 24px;
     font-weight: 500;
     transition: 0.3s;
 }
@@ -602,14 +610,23 @@ footer a:hover {
     border-radius: 15px; /* kinayod na kanto yan LMFAOAOOO */
     padding: 18px; /* space sa loob para may luwag pa rin sa gilid */
     position: sticky; top: 20px; /* para sumama yung cart sa kanan habang nag i-scroll */
+    max-height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
 }
 .cart-section h2 {
-	margin-bottom: 12px; /* space sa baba ng title */
+	margin-top: 0;
+    margin-bottom: 12px; /* space sa baba ng title */
+    flex-shrink: 0;
 }
 /* Container where cart.js injects added items */
 .cart-items {
 	display: flex; flex-direction: column; /* up and down yung mga items, hindi side to side */
 	gap: 10px; /* pagitan ng mga items */
+	overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    padding-right: 6px;
 }
 /* Shown by cart.js when no items are in the cart */
 .empty-cart-msg {
@@ -1287,4 +1304,17 @@ footer a:hover {
     .stats-grid {
         grid-template-columns: 1fr;
     }
+}
+
+#verification-code {
+text-align: center;
+font-size: 28px;
+font-weight: 700;
+letter-spacing: 10px;
+color: #3b2115;
+padding: 14px;
+}
+
+#verification-form .home-btn {
+cursor: pointer;
 }
